@@ -1,0 +1,12 @@
+# PyTorch/torchvision should be installed for the desired CUDA version first.
+torch>=2.4,<3
+torchvision>=0.19,<1
+numpy>=1.26,<3
+PyYAML>=6,<7
+pandas>=2,<4
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+scikit-image>=0.23,<1
+Pillow>=10,<13
+lpips==0.1.4
+pytest>=8,<10
