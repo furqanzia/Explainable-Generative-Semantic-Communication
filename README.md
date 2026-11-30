@@ -2,7 +2,7 @@
 
 ## Simulation code
 
-Simulation code implementing the methodology and experimental configuration of **An Explainable Knowledge Alignment Framework for Generalizable Generative Semantic Communication** by Muhammad Furqan Zia, Messaoud Ahmed Ouameur, Miloud Bagaa, Adlen Ksentini, and Daniel Massicotte.
+Simulation code implementing the methodology and experimental configuration of **An Explainable Knowledge Alignment Framework for Generalizable Generative Semantic Communication** by Muhammad Furqan Zia.
 
 The repository implements the proposed transmitter, wireless channel, receiver, explainable semantic knowledge base, semantic-cost-aware index coding, conditional variational autoencoder (CVAE), reliability-aware recovery, and class-incremental knowledge expansion. The default experimental configuration follows Table II of the manuscript. 
 
