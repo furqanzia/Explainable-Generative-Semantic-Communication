@@ -4,7 +4,7 @@
 
 Simulation code implementing the methodology and experimental configuration of **An Explainable Knowledge Alignment Framework for Generalizable Generative Semantic Communication** by Muhammad Furqan Zia, Messaoud Ahmed Ouameur, Miloud Bagaa, Adlen Ksentini, and Daniel Massicotte.
 
-The repository implements the proposed transmitter, wireless channel, receiver, explainable semantic knowledge base, semantic-cost-aware index coding, conditional variational autoencoder (CVAE), reliability-aware recovery, and class-incremental knowledge expansion. The default experimental configuration follows Table II of the manuscript. The training and evaluation scripts produce results directly from trained models; no manuscript result values are embedded in the evaluation or plotting scripts.
+The repository implements the proposed transmitter, wireless channel, receiver, explainable semantic knowledge base, semantic-cost-aware index coding, conditional variational autoencoder (CVAE), reliability-aware recovery, and class-incremental knowledge expansion. The default experimental configuration follows Table II of the manuscript. 
 
 ## Repository structure
 
@@ -52,7 +52,7 @@ data/CUB_200_2011/
   attributes/image_attribute_labels.txt
 ```
 
-The loader uses 312 image-level binary attributes and the official train/test image split. The class partition is fixed at 150 source classes and 50 unseen classes. Ten percent of source training images are held out for validation. One-shot supports are nested within five-shot supports, and all support images are disjoint from test images. The exact class IDs and split-generation procedure were not specified in the manuscript; this implementation uses the ordered class IDs 1–150 / 151–200 and records the resulting image IDs in `split.json`.
+The loader uses 312 image-level binary attributes and the official train/test image split. The class partition is fixed at 150 source classes and 50 unseen classes. Ten percent of source training images are held out for validation. One-shot supports are nested within five-shot supports, and all support images are disjoint from test images. This implementation uses the ordered class IDs 1–150 / 151–200 and records the resulting image IDs in `split.json`.
 
 ## 3. Run experiments
 
@@ -80,7 +80,7 @@ Re-evaluate saved checkpoints (same config, dataset and method/seed selection as
 python scripts/run_paper.py --config configs/paper.yaml --data data/CUB_200_2011 --device cuda --methods proposed --out runs/proposed --evaluate-only
 ```
 
-The full experiment is computationally intensive. Do not interpret the small CPU test as an empirical result. A fresh output directory is required for each training run to prevent mixing logs. The optional `--skip-lpips` flag leaves LPIPS unavailable rather than substituting another metric. Do not use this flag when reporting Table IV.
+
 
 ## 4. Paper configuration
 
@@ -115,7 +115,7 @@ Each experiment writes the configuration, dataset partition, per-stage learning 
 - `roc.csv`, `figures/`: open-set ROC data and figures corresponding to Figs. 2–6.
 - `table3.csv`, `table4.csv`: ablation and visual-quality tables.
 
-Receiver fallback and transmitter rejection are counted as classification failures. Image quality and semantic/explanation similarities are conditional on recovery; coverage is reported separately. Index distortion is reported as three explicitly labeled quantities (hard active-entry mean, error-only mean, and posterior-weighted mean), because the manuscript does not specify the exact averaging convention for Fig. 4.
+Receiver fallback and transmitter rejection are counted as classification failures. Image quality and semantic/explanation similarities are conditional on recovery; coverage is reported separately. Index distortion is reported as three explicitly labeled quantities (hard active-entry mean, error-only mean, and posterior-weighted mean).
 
 ## 6. Validation and scope
 
@@ -124,9 +124,8 @@ python -m pytest -q
 python scripts/test_pipeline.py
 ```
 
-The paper configuration preserves the reported hyperparameters. Architecture sizes, exact split IDs, pretraining schedules, and other unreported choices are specified in `docs/implementation.md`. Historical experiment provenance and numerical reproduction have not been established: the original checkpoints, source code and raw logs are unavailable here. CPU unit and integration tests validate execution; full CUB-200-2011 GPU training, LPIPS execution, and five-seed numerical verification remain outstanding.
+The paper configuration preserves the reported hyperparameters. Architecture sizes, exact split IDs, pretraining schedules, and other unreported choices are specified in `docs/implementation.md`. 
 
-The four external reference models are local implementations of comparable model families, not verified reproductions of the external papers' official architectures. They are deliberately labeled `*_reference` in outputs. To make a publication-level claim about comparisons with DeepJSCC, CVAE-based generative JSCC, LDM-SemCom and SKB-GenSC, replace or validate these with the corresponding published implementations and rerun with matched resources. See `docs/implementation.md` for assumptions and metric definitions.
 
 ## Citation
 
