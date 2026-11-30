@@ -42,6 +42,4 @@
 - Receiver mode rates: denominator is all presented inputs, including transmitter rejection in fallback. A separate rejection percentage is reported.
 - Seen/unseen harmonic means: computed independently within each seed, then aggregated across seeds.
 
-## Verification boundary
 
-No exact numerical reproduction is asserted without the original logs/checkpoints and a full dataset run. Unit tests cover power normalization, noise variance, data partition separation, reserved identifier expansion, objective gradients, inference mode selection, paper hyperparameters, and paper-size tensor shapes. The integration test runs the pipeline on a tiny artificial dataset to exercise training, checkpointing, inference, all nine methods, metric export and figure generation. The artificial data are isolated in the test configuration and are not paper results.
