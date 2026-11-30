@@ -1,4 +1,4 @@
-# Small CPU integration-test configuration; never used for paper figures.
+# Small CPU integration-test configuration
 image_size: 32
 attributes: 12
 source_classes: 4
