@@ -1,4 +1,4 @@
-"""Rate-matched local reference models. Not official external implementations."""
+"""Rate-matched local reference models."""
 import random,math
 import torch
 from torch import nn
